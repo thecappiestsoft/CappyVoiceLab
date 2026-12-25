@@ -1,5 +1,7 @@
 # CappyVoiceLab – ucho kapibary
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyVoiceLab na CappySoft.pl](https://cappysoft.pl/2026/12/25/cappyvoicelab/)
+
 **Aplikacja: https://app.cappysoft.pl/CappyVoiceLab/**
 
 Wspólne ucho i głos aplikacji Kapi. To dwie rzeczy w jednym:
