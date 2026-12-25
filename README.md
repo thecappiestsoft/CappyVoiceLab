@@ -1,6 +1,6 @@
-# KapiVoiceLab – ucho kapibary
+# CappyVoiceLab – ucho kapibary
 
-**Aplikacja: https://app.cappysoft.pl/KapiVoiceLab/**
+**Aplikacja: https://app.cappysoft.pl/CappyVoiceLab/**
 
 Wspólne ucho i głos aplikacji Kapi. To dwie rzeczy w jednym:
 
@@ -33,29 +33,29 @@ Dźwięk nie opuszcza komputera i nie jest zapisywany. Papuga trzyma kilka sekun
 ```html
 <script src="kapivoicelab.js"></script>
 <script>
-  const ear = await KapiVoice.start({ profile: 'Sala 12' });
+  const ear = await CappyVoice.start({ profile: 'Sala 12' });
   ear.on('hit', e => move(e.kind));            // 'clap' | 'stomp' | 'snap'
   ear.on('pitch', p => draw(p.semitone));      // ok. 50 razy na sekundę, null przy ciszy
   ear.on('tooLoud', () => coverEars());
 </script>
 ```
 
-Albo `import { KapiVoice } from './kapivoicelab.mjs'` (moduły ES wymagają serwera, zwykły skrypt działa też z pliku).
+Albo `import { CappyVoice } from './kapivoicelab.mjs'` (moduły ES wymagają serwera, zwykły skrypt działa też z pliku).
 
 | Wywołanie | Co robi |
 | --- | --- |
-| `KapiVoice.start({ profile, microphone, sensitivity, kinds, loud })` | włącza ucho; `microphone: false` daje sam tryb awaryjny |
+| `CappyVoice.start({ profile, microphone, sensitivity, kinds, loud })` | włącza ucho; `microphone: false` daje sam tryb awaryjny |
 | `ear.on(typ, f)` | `hit`, `pitch`, `level`, `soundStart`, `soundEnd`, `tooLoud`, `calm`, `lost`; zwraca funkcję odłączającą |
 | `ear.level`, `ear.semitone` | bieżąca głośność 0–1 i wysokość w półtonach (69 = A4) |
 | `ear.fallbackKeys({ 1: 'clap' })`, `ear.fire(typ, dane)`, `ear.voice({ level, semitone })` | tryb awaryjny z tymi samymi zdarzeniami |
 | `ear.listen({ ms })` | `{ frames, notes, contour }`, same liczby |
-| `KapiVoice.compareContour(a, b)` | podobieństwo melodii 0–1 |
+| `CappyVoice.compareContour(a, b)` | podobieństwo melodii 0–1 |
 | `ear.measureNoise()`, `ear.learnHits(rodzaj)`, `ear.learnRange()` | kalibracja sali |
-| `KapiVoice.rooms` | `list`, `get`, `save`, `use`, `rename`, `remove`, `toCode`, `fromCode` |
-| `KapiVoice.Tempo`, `KapiVoice.Speaker`, `KapiVoice.LoudGate` | tempo klaskania, pauzy mówcy, cierpliwy próg hałasu |
-| `ear.record(ms)`, `KapiVoice.playAs(bufor, głos)` | krótkie echo z pamięci zabawnym głosem |
-| `KapiVoice.synth` | `note`, `melody`, `play('success')`, `stop`, `volume` |
-| `KapiVoice.say(tekst, { lang, rate, onword })` | czyta głosem z komputera; wybór głosu jest wspólny dla aplikacji Kapi z tej samej strony |
+| `CappyVoice.rooms` | `list`, `get`, `save`, `use`, `rename`, `remove`, `toCode`, `fromCode` |
+| `CappyVoice.Tempo`, `CappyVoice.Speaker`, `CappyVoice.LoudGate` | tempo klaskania, pauzy mówcy, cierpliwy próg hałasu |
+| `ear.record(ms)`, `CappyVoice.playAs(bufor, głos)` | krótkie echo z pamięci zabawnym głosem |
+| `CappyVoice.synth` | `note`, `melody`, `play('success')`, `stop`, `volume` |
+| `CappyVoice.say(tekst, { lang, rate, onword })` | czyta głosem z komputera; wybór głosu jest wspólny dla aplikacji Kapi z tej samej strony |
 | `ear.stop()` | wyłącza mikrofon |
 
 Gdy aplikacja sama gra albo mówi, ucho nie zgłasza zdarzeń, więc gra nie reaguje na własne dźwięki.

@@ -1,4 +1,4 @@
-/* Wersja do importu: import { KapiVoice } from './kapivoicelab.mjs'; */
+/* Wersja do importu: import { CappyVoice } from './kapivoicelab.mjs'; */
 import './kapivoicelab.js';
-export const KapiVoice = globalThis.KapiVoice;
-export default KapiVoice;
+export const CappyVoice = globalThis.CappyVoice;
+export default CappyVoice;

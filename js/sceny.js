@@ -1,6 +1,6 @@
-/* KapiVoiceLab – rysunki: gorące źródło, orkiestra, balon, tęczowy obraz, marsz, publiczność i tablica z falą. */
+/* CappyVoiceLab – rysunki: gorące źródło, orkiestra, balon, tęczowy obraz, marsz, publiczność i tablica z falą. */
 (function (g) {
-  const KH = g.KH, KV = g.KapiVoice, S = g.VLS = {}, { ell, p, rr, lin, at, los } = KH.R, { kl, mi, md } = KH.mat, INK = KH.INK, T = Math.PI * 2, H = 900;
+  const KH = g.KH, KV = g.CappyVoice, S = g.VLS = {}, { ell, p, rr, lin, at, los } = KH.R, { kl, mi, md } = KH.mat, INK = KH.INK, T = Math.PI * 2, H = 900;
   const grad = (c, y0, y1, ...k) => { const q = c.createLinearGradient(0, y0, 0, y1); k.forEach((v, i) => q.addColorStop(i / (k.length - 1), v)); return q; };
   const wzg = (c, V, y, a, f, s) => { c.beginPath(); c.moveTo(-20, H); for (let x = -20; x <= V.W + 40; x += 40) c.lineTo(x, y + Math.sin(x / 210 + s) * a + Math.sin(x / 97 + s * 2) * a * .3); c.lineTo(V.W + 20, H); c.closePath(); c.fillStyle = f; c.fill(); };
   S.chmura = (c, x, y, s, f = '#fff', o = 0) => at(c, x, y, s, 0, () => p(c, 'M-92 26C-124 24-122-20-86-20C-84-62-20-74-2-42C24-66 70-52 68-18C108-22 114 26 80 26z', f, o));

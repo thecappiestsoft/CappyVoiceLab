@@ -1,9 +1,9 @@
-/* KapiVoiceLab 1.0.0 – wspólne ucho i głos aplikacji Kapi. MIT, © 2026 CappySoft.pl
+/* CappyVoiceLab 1.0.0 – wspólne ucho i głos aplikacji Kapi. MIT, © 2026 CappySoft.pl
    Jeden plik, bez zależności, działa offline. Dźwięk jest mierzony w pamięci komputera: nic nie jest wysyłane ani zapisywane.
-   Najprościej:  const ear = await KapiVoice.start();  ear.on('hit', e => console.log(e.kind)); */
+   Najprościej:  const ear = await CappyVoice.start();  ear.on('hit', e => console.log(e.kind)); */
 (function (g) {
   'use strict';
-  const KV = g.KapiVoice = { version: '1.0.0' }, kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), teraz = () => (g.performance || Date).now();
+  const KV = g.CappyVoice = { version: '1.0.0' }, kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), teraz = () => (g.performance || Date).now();
   const med = KV.median = a => { const b = [...a].sort((x, y) => x - y), k = b.length >> 1; return !b.length ? null : b.length % 2 ? b[k] : (b[k - 1] + b[k]) / 2; };
   const nuta = KV.toSemitone = hz => 69 + 12 * Math.log2(hz / 440), hz = KV.toHz = n => 440 * Math.pow(2, (n - 69) / 12);
 

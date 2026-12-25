@@ -1,6 +1,6 @@
-/* Wspólna kapibara CappySoft: głowa, ciało i łapki. Ten sam rysunek co w KapiHop. */
+/* Wspólna kapibara CappySoft: głowa, ciało i łapki. Ten sam rysunek co w CappyHop. */
 (function (g) { const KH = g.KH = g.KH || {}, kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)); KH.mat = { kl, ea: t => { t = kl(t); return t * t * (3 - 2 * t); }, mi: (a, b, t) => a + (b - a) * t, md: (a, n) => ((a % n) + n) % n }; KH.baza = () => ({ x: 0, y: 0, k: 0, skul: 0, lean: 0, puff: 0, dlon: 0, nad: [0, 0], r: [[-84, -30], [84, -30]], n: [0, 0], m: 'smile' }); })(typeof window !== 'undefined' ? window : globalThis);
-/* KapiHop – kapibara na dwóch łapach: jeden szkielet dla wszystkich scen. Punkt (x, y) to środek między stopami. */
+/* CappyHop – kapibara na dwóch łapach: jeden szkielet dla wszystkich scen. Punkt (x, y) to środek między stopami. */
 (function (g) {
   const KH = g.KH = g.KH || {}, { kl } = KH.mat, INK = KH.INK = '#1b1230', T = Math.PI * 2;
   const R = KH.R = {
