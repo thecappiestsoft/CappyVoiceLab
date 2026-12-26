@@ -1,0 +1,39 @@
+/* cappy-a11y v1 – fragmenty ze wzorca WCAG dla aplikacji CappySoft (kopia lokalna, tylko to, czego ta aplikacja potrzebuje) */
+:root { --c-accent: #8A5A2B; --c-on-accent: #FFFFFF; --c-focus: #0B5CAD; }
+
+/* Tylko dla czytników ekranu */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Link „Przejdź do treści” – widoczny po Tab */
+.skip-link {
+  position: absolute; left: 0.5rem; top: -6rem; z-index: 1000;
+  padding: 0.5rem 1rem; background: var(--c-accent); color: var(--c-on-accent);
+  border-radius: 0.5rem; text-decoration: none; font-weight: 600;
+}
+.skip-link:focus { top: 0.5rem; }
+main:focus { outline: none; } /* fokus programowy po zmianie ekranu */
+
+/* Tryb wymuszonych kolorów (Windows) */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid CanvasText; }
+  [aria-pressed="true"], [aria-current] { outline: 3px solid Highlight; outline-offset: -5px; }
+}
+@media print { .skip-link, #a11y-polite, #a11y-alert { display: none; } }
+
+/* Fokus na scenie: niebieski z palety i biała przerwa, żeby był widoczny na każdym kolorze nieba i wody */
+:focus-visible { outline-color: var(--c-focus); }
+#scena button:focus-visible { outline: 4px solid var(--c-focus); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+#scena #plotno:focus-visible { outline: 5px solid var(--c-focus); outline-offset: -5px; box-shadow: none; }
+
+/* 1.4.12: zwiększone odstępy między literami i słowami nie wypychają treści poza wąski ekran */
+@media (max-width: 420px) { header .rzad:has(.logo), header .logo, header .logo span { min-width: 0; } header .logo span { overflow-wrap: anywhere; } header .rzad > button { flex: none; } }
+
+/* 1.4.10: okno wyboru mieści się przy 320 px */
+@media (max-width: 420px) { .wyb button { min-width: 0; overflow-wrap: anywhere; padding: .7rem .5rem; } }
+
+/* głos papugi zajęty: fokus zostaje na przycisku */
+#dol [aria-disabled="true"] { opacity: .4; cursor: default; }
