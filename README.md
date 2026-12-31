@@ -72,3 +72,9 @@ Rozpoznawanie sprawdzano na sztucznych dźwiękach (jedno dziecko, klasa 25 osó
 Drugi wymaga Chrome; części (`mikrofon`, `sala`, `zabawy`, `strony`, `plynnosc`) można uruchamiać osobno. `node tools/ogladanie.js` zapisuje zrzuty ekranów w `tools/out`.
 
 Licencja MIT. © 2026 [CappySoft.pl](https://cappysoft.pl/)
+
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/CappyVoiceLab/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
